@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useAuth } from '../auth'
 import { supabase } from '../lib/supabase'
-import { formatDate, type Profile, type TestRow } from '../lib/types'
+import type { Profile, TestRow } from '../lib/types'
 import ProteusReport from '../components/ProteusReport'
 
 export default function TestView() {
@@ -36,22 +36,21 @@ export default function TestView() {
   }
 
   return (
-    <>
-      <Link to={back} className="back">‹ Back to test results</Link>
-      <div className="page-head">
-        <div>
-          <div className="eyebrow">{test.title} · Tested {formatDate(test.tested_on)}</div>
-          <h1 className="hero-name">{athlete?.full_name ?? ''}</h1>
-        </div>
-        {coach && (
-          <div className="actions">
-            <Link className="btn" to={`/coach/athletes/${test.athlete_id}/tests/${test.id}/edit`}>Edit</Link>
-            <button className="btn danger" onClick={() => void remove()}>Delete</button>
-          </div>
-        )}
-      </div>
-      {coach && !test.published && <div className="card callout">This test is hidden from the athlete until you publish it.</div>}
-      <ProteusReport data={test.data} />
-    </>
+    <ProteusReport
+      test={test}
+      athlete={athlete}
+      toolbar={
+        <>
+          <Link to={back} className="back">‹ Back to test results</Link>
+          {coach && (
+            <div className="actions">
+              {!test.published && <span className="chip warn">Hidden from athlete</span>}
+              <Link className="btn small" to={`/coach/athletes/${test.athlete_id}/tests/${test.id}/edit`}>Edit</Link>
+              <button className="btn small danger" onClick={() => void remove()}>Delete</button>
+            </div>
+          )}
+        </>
+      }
+    />
   )
 }

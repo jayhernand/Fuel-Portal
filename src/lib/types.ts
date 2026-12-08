@@ -44,16 +44,21 @@ export interface ProteusData {
     power_per_lb?: number | null
     power_per_lb_pct?: number | null
     power_age?: number | null
+    power_rank?: string
   }
   categories?: ProteusCategory[]
   balance?: ProteusBalance[]
-  chain?: { lower_mph?: number | null; core_mph?: number | null; upper_mph?: number | null; combined_mph?: number | null }
+  chain?: { lower_mph?: number | null; core_mph?: number | null; upper_mph?: number | null; combined_mph?: number | null; lower_note?: string; core_note?: string; upper_note?: string }
   hitting?: {
     exit_velo?: number | null
     engine_mph?: number | null
     rotate_mph?: number | null
     thrust_mph?: number | null
     drive_mph?: number | null
+    rotate_note?: string
+    thrust_note?: string
+    drive_note?: string
+    note?: string
   }
   plan?: { strength?: string; power?: string; program_match?: string }
   coach_notes?: string
